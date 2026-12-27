@@ -138,8 +138,8 @@ const App: React.FC = () => {
       <div className="min-h-screen bg-transparent flex flex-col">
         <SuiteBar />
         {/* Header */}
-        <header className="bg-bg-primary/95 border-b border-border py-7">
-          <div className="container mx-auto px-4 text-center">
+        <div className="max-w-[1380px] w-full mx-auto px-[10px] md:px-5">
+          <header className="bg-[linear-gradient(180deg,rgba(15,22,35,0.92),rgba(11,17,28,0.95))] border border-[#223047] border-t-2 border-t-[#38bdf8]/70 rounded-[14px] px-6 py-7 text-center shadow-[0_18px_42px_rgba(0,0,0,0.35)]">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-accent-kernel/35 bg-accent-kernel/10 text-accent-kernel font-mono text-xs mb-3">
               LINUX KERNEL SECURITY LAB &bull; {level.completedLevels.size}/6 MISSIONS CLEARED
             </div>
@@ -187,12 +187,12 @@ const App: React.FC = () => {
                 GitHub Source ↗
               </a>
             </div>
-          </div>
-        </header>
+          </header>
+        </div>
 
         {/* Level grid */}
-        <main className="flex-1 container mx-auto px-4 py-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 max-w-5xl mx-auto">
+        <main className="flex-1 max-w-[1380px] w-full mx-auto px-[10px] md:px-5 py-7">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {LEVELS.map((lvl, index) => {
               const isUnlocked = level.isLevelUnlocked(lvl.id);
               const isCompleted = level.completedLevels.has(lvl.id);
@@ -310,14 +310,14 @@ const App: React.FC = () => {
         </main>
 
         {/* Footer */}
-        <footer className="bg-bg-primary border-t border-border py-4">
-          <div className="container mx-auto px-4 text-center text-sm text-text-dim">
+        <div className="max-w-[1380px] w-full mx-auto px-[10px] md:px-5 pb-8 pt-2">
+          <footer className="rounded-[12px] border border-[#1a2538] bg-[rgba(9,14,24,0.85)] px-5 py-3.5 text-center text-xs text-text-secondary">
             <p>Educational KASLR Bypass Simulator | Client-side only | No real exploits</p>
             <p className="mt-1">
               Built for security education and defensive research
             </p>
-          </div>
-        </footer>
+          </footer>
+        </div>
       </div>
     );
   }

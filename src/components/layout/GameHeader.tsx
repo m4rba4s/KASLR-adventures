@@ -24,8 +24,8 @@ export const GameHeader: React.FC<GameHeaderProps> = ({
   const level = LEVELS.find((l) => l.id === currentLevel);
 
   return (
-    <header className="bg-bg-primary/95 backdrop-blur border-b border-border">
-      <div className="container mx-auto px-4 py-3">
+    <div className="max-w-[1380px] w-full mx-auto px-[10px] md:px-5">
+      <header className="bg-[linear-gradient(180deg,rgba(15,22,35,0.92),rgba(11,17,28,0.95))] backdrop-blur border border-[#223047] rounded-[14px] px-4 py-3 shadow-[0_18px_42px_rgba(0,0,0,0.35)]">
         <div className="flex items-center justify-between gap-3 flex-wrap">
           {/* Logo / Title */}
           <div className="flex items-center gap-3">
@@ -129,7 +129,7 @@ export const GameHeader: React.FC<GameHeaderProps> = ({
             </div>
           </div>
         </div>
-      </div>
-    </header>
+      </header>
+    </div>
   );
 };
