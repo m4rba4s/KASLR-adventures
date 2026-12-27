@@ -179,7 +179,7 @@ const App: React.FC = () => {
                 {level.freeExplore ? 'Free Explore: ON (All Unlocked)' : 'Guided Mode (Sequential)'}
               </button>
               <a
-                href="https://github.com/m4rba4s/KASLR-advantures"
+                href="https://github.com/m4rba4s/KASLR-adventures"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-3 py-1.5 rounded-lg border border-border bg-bg-secondary text-xs font-mono text-text-secondary hover:text-text-primary transition-colors"

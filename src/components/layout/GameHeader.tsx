@@ -100,7 +100,7 @@ export const GameHeader: React.FC<GameHeaderProps> = ({
             {/* Settings / Help / Source */}
             <div className="flex items-center gap-2 flex-wrap">
               <a
-                href="https://github.com/m4rba4s/KASLR-advantures"
+                href="https://github.com/m4rba4s/KASLR-adventures"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-2.5 py-1.5 rounded-lg border border-border bg-bg-secondary text-xs font-mono text-text-secondary hover:text-text-primary transition-colors"
