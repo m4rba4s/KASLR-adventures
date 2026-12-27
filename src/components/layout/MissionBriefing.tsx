@@ -51,7 +51,9 @@ export const MissionBriefing: React.FC<MissionBriefingProps> = ({
         {/* CVE Reference */}
         {level.cveReference && (
           <div className="text-xs text-text-dim">
-            <span className="text-accent-timing">[CVE]</span>{' '}
+            <span className="text-accent-timing">
+              {level.cveReference.startsWith('CVE-') ? '[CVE]' : '[REF]'}
+            </span>{' '}
             {level.cveReference}
             {cve && (
               <span className="ml-2 text-text-secondary">- {cve.name}</span>
