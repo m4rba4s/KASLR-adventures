@@ -139,7 +139,7 @@ const App: React.FC = () => {
         <SuiteBar />
         {/* Header */}
         <div className="max-w-[1380px] w-full mx-auto px-[10px] md:px-5">
-          <header className="bg-[linear-gradient(180deg,rgba(15,22,35,0.92),rgba(11,17,28,0.95))] border border-[#223047] border-t-2 border-t-[#38bdf8]/70 rounded-[14px] px-6 py-7 text-center shadow-[0_18px_42px_rgba(0,0,0,0.35)]">
+          <header className="bg-[linear-gradient(180deg,rgba(15,22,35,0.92),rgba(11,17,28,0.95))] border border-[#223047] rounded-[14px] px-6 py-7 text-center shadow-[0_18px_42px_rgba(0,0,0,0.35)]">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-accent-kernel/35 bg-accent-kernel/10 text-accent-kernel font-mono text-xs mb-3">
               LINUX KERNEL SECURITY LAB &bull; {level.completedLevels.size}/6 MISSIONS CLEARED
             </div>
@@ -162,7 +162,7 @@ const App: React.FC = () => {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.4 }}
-              className="text-sm text-accent-leak mt-2 italic"
+              className="text-sm text-text-secondary mt-2 italic"
             >
               "Find the kernel. Break the protection. Get root."
             </motion.p>
@@ -206,10 +206,10 @@ const App: React.FC = () => {
                   transition={{ delay: index * 0.1 }}
                 >
                   <Card
-                    variant={isCompleted ? 'user' : isUnlocked ? 'kernel' : 'default'}
+                    variant={isCompleted ? 'user' : 'default'}
                     className={`
                       h-full cursor-pointer transition-all duration-200
-                      ${isUnlocked ? 'hover:scale-[1.02]' : 'opacity-50 cursor-not-allowed'}
+                      ${isUnlocked ? 'hover:border-[#38bdf8]/55 hover:scale-[1.01]' : 'opacity-50 cursor-not-allowed'}
                     `}
                   >
                     <button
