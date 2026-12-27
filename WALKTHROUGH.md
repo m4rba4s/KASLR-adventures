@@ -409,8 +409,8 @@ Submit leaked address
 | Level | CVE | Год | Описание |
 |-------|-----|-----|----------|
 | 1 | N/A | <2017 | kptr_restrict default=0 |
-| 2 | CVE-2017-5972 | 2017 | dmesg pointer leaks |
-| 3 | CVE-2017-1000379 | 2017 | DrK / prefetch timing |
+| 2 | CVE-2018-7273 | 2018 | floppy.c dmesg pointer leak |
+| 3 | CVE-2022-4543 | 2022 | EntryBleed prefetch side-channel (Gruss et al. CCS 2016) |
 | 4 | N/A | - | debugfs misconfig |
 | 5 | CVE-2017-5753/5754 | 2018 | Spectre/Meltdown |
 | 6 | CVE-2020-8835 | 2020 | eBPF ALU32 bounds |

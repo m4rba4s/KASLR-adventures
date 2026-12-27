@@ -79,7 +79,7 @@ This works because:
 - PREFETCH doesn't cause visible page faults
 - But the MMU still checks page tables
 - The timing difference leaks mapping information`,
-    cveReference: 'CVE-2017-1000379 (DrK attack)',
+    cveReference: 'CVE-2022-4543 (EntryBleed) · Gruss et al. CCS 2016',
     hints: [
       'Start scanning around 0xffffffff81000000 - the default kernel base',
       'Look for a sharp transition from slow (~200 cycles) to fast (~50 cycles)',

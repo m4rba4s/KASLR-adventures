@@ -139,7 +139,7 @@ const App: React.FC = () => {
         <SuiteBar />
         {/* Header */}
         <div className="max-w-[1380px] w-full mx-auto px-[10px] md:px-5">
-          <header className="bg-[linear-gradient(180deg,rgba(15,22,35,0.92),rgba(11,17,28,0.95))] border border-[#223047] rounded-[14px] px-6 py-7 text-center shadow-[0_18px_42px_rgba(0,0,0,0.35)]">
+          <header className="bg-[linear-gradient(180deg,rgba(15,22,35,0.92),rgba(11,17,28,0.95))] border border-[#223047] rounded-[14px] px-6 py-5 text-center shadow-[0_18px_42px_rgba(0,0,0,0.35)]">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-accent-kernel/35 bg-accent-kernel/10 text-accent-kernel font-mono text-xs mb-3">
               LINUX KERNEL SECURITY LAB &bull; {level.completedLevels.size}/6 MISSIONS CLEARED
             </div>
@@ -156,7 +156,7 @@ const App: React.FC = () => {
               transition={{ delay: 0.2 }}
               className="text-text-secondary"
             >
-              KASLR Bypass Training Simulator &bull; by the 0utspoken
+              KASLR Bypass Training Simulator &bull; part of Low-Level-Labs
             </motion.p>
             <motion.p
               initial={{ opacity: 0 }}
@@ -191,7 +191,7 @@ const App: React.FC = () => {
         </div>
 
         {/* Level grid */}
-        <main className="flex-1 max-w-[1380px] w-full mx-auto px-[10px] md:px-5 py-7">
+        <main className="flex-1 max-w-[1380px] w-full mx-auto px-[10px] md:px-5 py-5">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {LEVELS.map((lvl, index) => {
               const isUnlocked = level.isLevelUnlocked(lvl.id);

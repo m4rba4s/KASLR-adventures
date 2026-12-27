@@ -31,16 +31,17 @@ export const CVE_DATABASE: Record<string, CveInfo> = {
       'https://nvd.nist.gov/vuln/detail/CVE-2018-7273',
     ],
   },
-  'CVE-2017-1000379': {
-    id: 'CVE-2017-1000379',
-    name: 'Stack Clash / DrK',
-    year: 2017,
-    severity: 'high',
-    description: 'Timing side-channels in prefetch and memory access instructions can reveal kernel memory layout.',
-    mitigation: 'Kernel page table isolation (KPTI), hardware mitigations',
+  'CVE-2022-4543': {
+    id: 'CVE-2022-4543',
+    name: 'EntryBleed (Prefetch KASLR Bypass)',
+    year: 2022,
+    severity: 'medium',
+    description: 'On Intel x86_64 systems with KPTI enabled, x86 prefetch instructions exhibit measurable TLB/translation timing differences on mapped kernel entry stubs (entry_SYSCALL_64), bypassing KASLR — extending the prefetch side-channel class introduced by Gruss et al. (CCS 2016).',
+    mitigation: 'Kernel mitigations and microarchitectural fixes; note that KPTI alone leaves kernel entry stubs mapped',
     references: [
-      'https://www.qualys.com/2017/06/19/stack-clash/stack-clash.txt',
-      'https://gruss.cc/files/drk.pdf',
+      'https://nvd.nist.gov/vuln/detail/CVE-2022-4543',
+      'https://www.willsroot.io/2022/12/entrybleed.html',
+      'https://gruss.cc/files/prefetch.pdf',
     ],
   },
   'CVE-2017-5753': {
