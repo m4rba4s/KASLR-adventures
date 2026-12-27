@@ -135,7 +135,7 @@ const App: React.FC = () => {
   // Level select screen
   if (showLevelSelect) {
     return (
-      <div className="min-h-screen bg-bg-void flex flex-col">
+      <div className="min-h-screen bg-transparent flex flex-col">
         <SuiteBar />
         {/* Header */}
         <header className="bg-bg-primary/95 border-b border-border py-7">
@@ -390,7 +390,7 @@ const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-bg-void flex flex-col">
+    <div className="min-h-screen bg-transparent flex flex-col">
       <SuiteBar />
       <GameHeader
         currentLevel={level.currentLevel}
