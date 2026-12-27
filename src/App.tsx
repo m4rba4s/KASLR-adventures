@@ -314,7 +314,13 @@ const App: React.FC = () => {
           <footer className="rounded-[12px] border border-[#1a2538] bg-[rgba(9,14,24,0.85)] px-5 py-3.5 text-center text-xs text-text-secondary">
             <p>Educational KASLR Bypass Simulator | Client-side only | No real exploits</p>
             <p className="mt-1">
-              Built for security education and defensive research
+              Built for security education and defensive research &bull; by{' '}
+              <a
+                href="/#contact"
+                className="text-text-primary underline decoration-[#38bdf8]/55 underline-offset-2"
+              >
+                the 0utspoken
+              </a>
             </p>
           </footer>
         </div>
