@@ -1,4 +1,4 @@
-# Kernel Hunter — KASLR Bypass Training Simulator
+# Kernel Hunter: KASLR Bypass Training Simulator
 
 Live demo: **[https://low-level-labs.org/labs/kaslr/](https://low-level-labs.org/labs/kaslr/)** • Part of **[Low-Level Labs](https://low-level-labs.org)**
 

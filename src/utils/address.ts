@@ -22,7 +22,7 @@ export const formatAddress = (addr: bigint, pad: number = 16): string => {
   return '0x' + addr.toString(16).padStart(pad, '0');
 };
 
-// Format address with highlighting for kernel addresses
+// Format address with color spans for kernel addresses
 export const formatKernelAddress = (addr: bigint): string => {
   const hex = addr.toString(16).padStart(16, '0');
   // Split into prefix and rest for visual distinction

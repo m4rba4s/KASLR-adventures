@@ -1,4 +1,4 @@
-# Kernel Hunter — Полный Walkthrough
+# Kernel Hunter: Полный Walkthrough
 
 > **SPOILER ALERT**: Этот документ содержит решения всех уровней.
 > Рекомендуется сначала попробовать пройти самостоятельно!
@@ -9,13 +9,13 @@
 
 **Цель каждого уровня**: Найти базовый адрес ядра Linux (kernel base address).
 
-Ядро загружается по адресу вида `0xffffffff8XXXXXXX`, где `X` — случайные значения из-за KASLR (Kernel Address Space Layout Randomization). KASLR добавляет случайный offset при загрузке, делая адрес непредсказуемым.
+Ядро загружается по адресу вида `0xffffffff8XXXXXXX`, где `X`: случайные значения из-за KASLR (Kernel Address Space Layout Randomization). KASLR добавляет случайный offset при загрузке, делая адрес непредсказуемым.
 
 **Формат ответа**: 16 hex-цифр, например `0xffffffff81200000`
 
 ---
 
-## Level 1: Loose Lips — /proc/kallsyms Leak
+## Level 1: Loose Lips: /proc/kallsyms Leak
 
 ### Сценарий
 Старая система с `kernel.kptr_restrict=0`. Все адреса символов ядра доступны любому пользователю.
@@ -26,7 +26,7 @@
 ```bash
 sysctl kernel.kptr_restrict
 ```
-Вывод: `kernel.kptr_restrict = 0` — указатели видны!
+Вывод: `kernel.kptr_restrict = 0`: указатели видны!
 
 2. Читаем таблицу символов:
 ```bash
@@ -48,14 +48,14 @@ ffffffff81200000 T startup_64
 ffffffff81200000 T _text
 ```
 
-5. **Ответ**: `0xffffffff81200000` (ваш адрес будет отличаться из-за KASLR)
+5. Ответ: `0xffffffff81200000` (ваш адрес будет отличаться из-за KASLR)
 
 ### Теория
 `/proc/kallsyms` содержит все символы ядра с их адресами. Символы `startup_64` и `_text` находятся в самом начале kernel image, их адрес = kernel base.
 
 ---
 
-## Level 2: Chatty Kernel — dmesg Pointer Leak
+## Level 2: Chatty Kernel: dmesg Pointer Leak
 
 ### Сценарий
 `kptr_restrict=1`, поэтому `/proc/kallsyms` показывает нули. Но ядро логирует указатели в dmesg...
@@ -96,7 +96,7 @@ calc 0xffffffff81ac3450 - 0xc23450
 ```
 Результат: `0xffffffff81200000`
 
-7. **Ответ**: Вычисленный адрес
+7. Ответ: Вычисленный адрес
 
 ### Формула
 ```
@@ -110,10 +110,10 @@ kernel_base = leaked_address - known_offset
 
 ---
 
-## Level 3: Timing is Everything — Prefetch Side-Channel
+## Level 3: Timing is Everything: Prefetch Side-Channel
 
 ### Сценарий
-Все информационные утечки закрыты. Но CPU timing не врёт — доступ к mapped страницам быстрее, чем к unmapped.
+Все информационные утечки закрыты. Но CPU timing не врёт: доступ к mapped страницам быстрее, чем к unmapped.
 
 ### Решение
 
@@ -145,7 +145,7 @@ scan 0xffffffff80000000 32
 scan 0xffffffff81000000 16
 ```
 
-5. **Ответ**: Первый адрес с cache hit (обычно кратен 0x200000)
+5. Ответ: Первый адрес с cache hit (обычно кратен 0x200000)
 
 ### Теория
 - **Cache Hit** (~50 cycles): Страница mapped, данные в кэше
@@ -155,7 +155,7 @@ KASLR offset кратен 2MB (0x200000), поэтому kernel base закан�
 
 ---
 
-## Level 4: Debug Me — /sys/kernel/debug Infoleak
+## Level 4: Debug Me: /sys/kernel/debug Infoleak
 
 ### Сценарий
 Debugfs примонтирован и доступен для чтения. Это файловая система для отладки ядра, содержащая много интересной информации.
@@ -187,7 +187,7 @@ cat pat_memtype_list
 write-back @ 0xffffffff81200000  0xffffffff83200000
 ```
 
-5. Ещё вариант — kprobes:
+5. Ещё вариант: kprobes:
 ```bash
 cd ../kprobes
 cat list
@@ -197,16 +197,16 @@ ffffffff8124f6b0  k  do_sys_open+0x0
 ```
 Вычисляем: `0xffffffff8124f6b0 - 0x4f6b0 = 0xffffffff81200000`
 
-6. **Ответ**: Адрес из kernel_page_tables или вычисленный из kprobes
+6. Ответ: Адрес из kernel_page_tables или вычисленный из kprobes
 
 ### Полезные файлы
-- `kernel_page_tables` — карта виртуальной памяти
-- `x86/pat_memtype_list` — типы памяти с адресами
-- `kprobes/list` — точки перехвата с адресами
+- `kernel_page_tables`: карта виртуальной памяти
+- `x86/pat_memtype_list`: типы памяти с адресами
+- `kprobes/list`: точки перехвата с адресами
 
 ---
 
-## Level 5: Spectre's Ghost — Cache Timing Side-Channel
+## Level 5: Spectre's Ghost: Cache Timing Side-Channel
 
 ### Сценарий
 Используем спекулятивное выполнение CPU для утечки данных через кэш.
@@ -259,7 +259,7 @@ Bytes: 00 00 20 81 ff ff ff ff
 Address: 0xffffffff81200000
 ```
 
-7. **Ответ**: Восстановленный адрес (или aligned версия)
+7. Ответ: Восстановленный адрес (или aligned версия)
 
 ### Теория Spectre
 1. Branch predictor обучается на "безопасных" значениях
@@ -270,7 +270,7 @@ Address: 0xffffffff81200000
 
 ---
 
-## Level 6: eBPF Escape — Verifier Bypass
+## Level 6: eBPF Escape: Verifier Bypass
 
 ### Сценарий
 Финальный босс. eBPF verifier имеет баг в отслеживании 32-битных операций (ALU32). Нужно написать программу, которая пройдёт верификацию, но выполнит OOB read.
@@ -318,7 +318,7 @@ run
 [!] KERNEL ADDRESS LEAKED: 0xffffffff81200000
 ```
 
-4. **Ответ**: Утёкший адрес (aligned к 2MB)
+4. Ответ: Утёкший адрес (aligned к 2MB)
 
 ### Баг ALU32 (CVE-2020-8835)
 
@@ -419,13 +419,13 @@ Submit leaked address
 
 ## Защита от этих атак
 
-1. **kptr_restrict=2** — скрывает указатели даже от root
-2. **dmesg_restrict=1** — ограничивает доступ к dmesg
+1. kptr_restrict=2: скрывает указатели даже от root
+2. dmesg_restrict=1: ограничивает доступ к dmesg
 3. **Не монтировать debugfs** в production
-4. **KPTI** (Kernel Page Table Isolation) — против Meltdown
-5. **Retpoline** — против Spectre
-6. **kernel.unprivileged_bpf_disabled=1** — отключает eBPF для обычных пользователей
-7. **Обновления ядра** — патчи для всех CVE
+4. **KPTI** (Kernel Page Table Isolation): против Meltdown
+5. Retpoline: против Spectre
+6. kernel.unprivileged_bpf_disabled=1: отключает eBPF для обычных пользователей
+7. Обновления ядра: патчи для всех CVE
 
 ---
 

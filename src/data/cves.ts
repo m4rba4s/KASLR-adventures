@@ -36,7 +36,7 @@ export const CVE_DATABASE: Record<string, CveInfo> = {
     name: 'EntryBleed (Prefetch KASLR Bypass)',
     year: 2022,
     severity: 'medium',
-    description: 'On Intel x86_64 systems with KPTI enabled, x86 prefetch instructions exhibit measurable TLB/translation timing differences on mapped kernel entry stubs (entry_SYSCALL_64), bypassing KASLR — extending the prefetch side-channel class introduced by Gruss et al. (CCS 2016).',
+    description: 'On Intel x86_64 systems with KPTI enabled, x86 prefetch instructions exhibit measurable TLB/translation timing differences on mapped kernel entry stubs (entry_SYSCALL_64), bypassing KASLR (extending the prefetch side-channel class introduced by Gruss et al., CCS 2016).',
     mitigation: 'Kernel mitigations and microarchitectural fixes; note that KPTI alone leaves kernel entry stubs mapped',
     references: [
       'https://nvd.nist.gov/vuln/detail/CVE-2022-4543',
